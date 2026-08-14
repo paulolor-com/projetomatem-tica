@@ -1,0 +1,658 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dff6ff,
+            #ffffff
+        );
+
+    color: #1f2937;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CONTAINER PRINCIPAL
+========================================= */
+
+.game-container {
+    width: min(950px, 95vw);
+    height: min(650px, 90vh);
+
+    position: relative;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.15);
+
+    overflow: hidden;
+
+    border: 2px solid #dbeafe;
+}
+
+
+/* =========================================
+   TELAS
+========================================= */
+
+.screen {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   TELA INICIAL
+========================================= */
+
+#startScreen {
+    background:
+        linear-gradient(
+            180deg,
+            #e0f2fe 0%,
+            #ffffff 100%
+        );
+}
+
+.logo {
+    margin-bottom: 15px;
+}
+
+.logo-dino {
+    font-size: 90px;
+
+    animation:
+        floatDino 1.5s
+        ease-in-out
+        infinite;
+}
+
+.logo h1 {
+    font-size: clamp(40px, 8vw, 72px);
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    color: #2563eb;
+
+    text-shadow:
+        3px 3px 0 #bfdbfe;
+}
+
+.subtitle {
+    font-size: 20px;
+
+    color: #64748b;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.main-button,
+.secondary-button {
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 15px 35px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s,
+        background 0.15s;
+}
+
+.main-button {
+    color: white;
+
+    background: #2563eb;
+
+    box-shadow:
+        0 6px 0 #1d4ed8;
+}
+
+.main-button:hover {
+    background: #3b82f6;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 0 #1d4ed8;
+}
+
+.main-button:active {
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #1d4ed8;
+}
+
+.secondary-button {
+    margin-top: 12px;
+
+    color: #475569;
+
+    background: #e2e8f0;
+}
+
+.secondary-button:hover {
+    background: #cbd5e1;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   INSTRUÇÕES
+========================================= */
+
+.instructions {
+    margin-top: 40px;
+
+    padding: 18px 25px;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 12px;
+
+    color: #64748b;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   ÁREA DO JOGO
+========================================= */
+
+#gameScreen {
+    padding: 0;
+
+    justify-content: flex-start;
+
+    background: #f0f9ff;
+}
+
+
+/* =========================================
+   PLACAR
+========================================= */
+
+.top-bar {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 25px;
+
+    padding: 18px 25px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-family: monospace;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+.score-box {
+    color: #2563eb;
+}
+
+.best-box {
+    color: #64748b;
+}
+
+
+/* =========================================
+   ÁREA PRINCIPAL DO JOGO
+========================================= */
+
+#gameArea {
+    width: 100%;
+
+    flex: 1;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #bae6fd 0%,
+            #e0f2fe 65%,
+            #f0fdf4 65%,
+            #dcfce7 100%
+        );
+}
+
+
+/* =========================================
+   NUVENS
+========================================= */
+
+.cloud {
+    position: absolute;
+
+    font-size: 45px;
+
+    opacity: 0.75;
+
+    animation:
+        moveCloud 25s
+        linear
+        infinite;
+}
+
+.cloud-1 {
+    top: 60px;
+
+    left: 10%;
+
+    animation-duration: 28s;
+}
+
+.cloud-2 {
+    top: 120px;
+
+    left: 55%;
+
+    animation-duration: 35s;
+
+    animation-delay: -10s;
+}
+
+.cloud-3 {
+    top: 35px;
+
+    left: 85%;
+
+    animation-duration: 23s;
+
+    animation-delay: -5s;
+}
+
+
+/* =========================================
+   DINOSSAURO
+========================================= */
+
+.dino {
+    position: absolute;
+
+    left: 90px;
+
+    bottom: 55px;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 52px;
+
+    z-index: 10;
+
+    user-select: none;
+
+    transition:
+        transform 0.05s;
+}
+
+
+/* Classe usada durante o pulo */
+
+.dino.jumping {
+    animation: none;
+}
+
+
+/* =========================================
+   OBSTÁCULOS
+========================================= */
+
+.obstacle {
+    position: absolute;
+
+    bottom: 55px;
+
+    right: -80px;
+
+    width: 45px;
+    height: 60px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-end;
+
+    font-size: 45px;
+
+    z-index: 8;
+
+    user-select: none;
+}
+
+
+/* =========================================
+   CHÃO
+========================================= */
+
+.ground {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 55px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #166534 0,
+            #166534 30px,
+            #15803d 30px,
+            #15803d 60px
+        );
+
+    border-top: 5px solid #14532d;
+}
+
+
+/* =========================================
+   CONTROLES MOBILE
+========================================= */
+
+.mobile-controls {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 12px;
+
+    background: white;
+}
+
+.mobile-controls button {
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 10px 20px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    color: white;
+
+    background: #2563eb;
+}
+
+.mobile-controls button:active {
+    transform: scale(0.95);
+}
+
+#pauseButton {
+    background: #64748b;
+}
+
+
+/* =========================================
+   GAME OVER
+========================================= */
+
+#gameOverScreen {
+    background:
+        linear-gradient(
+            135deg,
+            #fff1f2,
+            #ffffff
+        );
+}
+
+.game-over-icon {
+    font-size: 75px;
+
+    margin-bottom: 10px;
+}
+
+#gameOverScreen h2 {
+    font-size: 45px;
+
+    color: #dc2626;
+
+    margin-bottom: 15px;
+}
+
+.final-text {
+    font-size: 22px;
+
+    color: #475569;
+
+    margin-bottom: 20px;
+}
+
+#finalScore {
+    color: #2563eb;
+
+    font-family: monospace;
+}
+
+.record-message {
+    margin-bottom: 20px;
+
+    padding: 10px 20px;
+
+    border-radius: 10px;
+
+    background: #fef3c7;
+
+    color: #b45309;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   PAUSA
+========================================= */
+
+.pause-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(15, 23, 42, 0.65);
+
+    backdrop-filter: blur(5px);
+}
+
+.pause-box {
+    width: min(400px, 85%);
+
+    padding: 35px;
+
+    text-align: center;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.pause-box h2 {
+    margin-bottom: 25px;
+
+    color: #1e293b;
+}
+
+
+/* =========================================
+   ANIMAÇÕES
+========================================= */
+
+@keyframes floatDino {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes moveCloud {
+    from {
+        transform: translateX(100px);
+    }
+
+    to {
+        transform: translateX(-1200px);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        background: #e0f2fe;
+    }
+
+    .game-container {
+        width: 100vw;
+        height: 100vh;
+
+        border-radius: 0;
+
+        border: none;
+    }
+
+    .logo-dino {
+        font-size: 70px;
+    }
+
+    .logo h1 {
+        font-size: 42px;
+
+        letter-spacing: 3px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    .instructions {
+        font-size: 14px;
+
+        margin-top: 25px;
+    }
+
+    .top-bar {
+        font-size: 13px;
+
+        gap: 12px;
+
+        padding: 12px;
+    }
+
+    .dino {
+        left: 50px;
+
+        font-size: 45px;
+
+        width: 55px;
+        height: 55px;
+    }
+
+    .mobile-controls button {
+        padding: 12px 18px;
+    }
+
+    #gameOverScreen h2 {
+        font-size: 36px;
+    }
+}
