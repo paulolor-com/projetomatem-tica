@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dino Run</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <!-- TELA INICIAL -->
+        <section id="startScreen" class="screen">
+
+            <div class="logo">
+                <div class="logo-dino">🦖</div>
+                <h1>DINO RUN</h1>
+            </div>
+
+            <p class="subtitle">
+                Corra o máximo que conseguir!
+            </p>
+
+            <button id="startButton" class="main-button">
+                ▶ Jogar
+            </button>
+
+            <div class="instructions">
+                <p><strong>Como jogar:</strong></p>
+                <p>⬆️ Pressione <strong>ESPAÇO</strong> ou <strong>↑</strong> para pular</p>
+                <p>📱 No celular, use o botão de pulo</p>
+            </div>
+
+        </section>
+
+
+        <!-- ÁREA DO JOGO -->
+        <section id="gameScreen" class="screen hidden">
+
+            <div class="top-bar">
+
+                <div class="score-box">
+                    PONTOS:
+                    <span id="score">00000</span>
+                </div>
+
+                <div class="best-box">
+                    RECORDE:
+                    <span id="bestScore">00000</span>
+                </div>
+
+            </div>
+
+
+            <div id="gameArea">
+
+                <!-- Nuvens -->
+                <div class="cloud cloud-1">☁️</div>
+                <div class="cloud cloud-2">☁️</div>
+                <div class="cloud cloud-3">☁️</div>
+
+                <!-- Dinossauro -->
+                <div id="dino" class="dino">
+                    🦖
+                </div>
+
+                <!-- Chão -->
+                <div class="ground"></div>
+
+            </div>
+
+
+            <div class="mobile-controls">
+                <button id="jumpButton">
+                    ⬆ PULAR
+                </button>
+
+                <button id="pauseButton">
+                    ⏸ PAUSAR
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- TELA DE GAME OVER -->
+        <section id="gameOverScreen" class="screen hidden">
+
+            <div class="game-over-icon">
+                💥
+            </div>
+
+            <h2>GAME OVER</h2>
+
+            <p class="final-text">
+                Sua pontuação:
+                <strong id="finalScore">00000</strong>
+            </p>
+
+            <p id="newRecord" class="record-message hidden">
+                🏆 NOVO RECORDE!
+            </p>
+
+            <button id="restartButton" class="main-button">
+                🔄 Jogar novamente
+            </button>
+
+            <button id="menuButton" class="secondary-button">
+                ⌂ Menu principal
+            </button>
+
+        </section>
+
+
+        <!-- TELA DE PAUSA -->
+        <div id="pauseOverlay" class="pause-overlay hidden">
+
+            <div class="pause-box">
+
+                <h2>⏸ JOGO PAUSADO</h2>
+
+                <button id="resumeButton" class="main-button">
+                    ▶ Continuar
+                </button>
+
+                <button id="pauseMenuButton" class="secondary-button">
+                    ⌂ Menu
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
